@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standalone Statement Card Component</title>
+  <style>
+    /* ══════════════════════════════════════════════════════════════════════
+       BASE RESET FOR DEMO
+       ══════════════════════════════════════════════════════════════════════ */
+    :root {
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f0f0f5; /* Light grey background to show contrast */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: var(--font-family);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       APPLE STATEMENT CARD COMPONENT
+       ══════════════════════════════════════════════════════════════════════ */
+    .apple-statement-wrapper {
+      /* Removed absolute positioning for the standalone component so it flows naturally */
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 400px; /* Optional: standardizes width for testing */
+      opacity: 1; /* Forcing visible for the container demo */
+    }
+
+    /* Header Text */
+    .statement-header {
+      font-family: var(--font-family);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: rgba(60, 60, 67, 0.85); /* Dark grey iOS secondary label */
+      letter-spacing: -0.5px;
+    }
+    .statement-header p {
+      margin: 0;
+    }
+
+    /* Body layout */
+    .statement-card-body {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Left side: The Icon Container */
+    .statement-icon-container {
+      flex-shrink: 0;
+    }
+    .icon-bg-app {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(200,200,205,0.9), rgba(180,180,185,0.8));
+      box-shadow: 
+        0 10px 24px rgba(0,0,0,0.1),
+        inset 0 1px 1px rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; 
+    }
+
+    /* The Paper Stacks inside the App icon */
+    .paper-stack {
+      position: absolute;
+      width: 80px;
+      height: 100px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transform-origin: center bottom;
+    }
+    .layer-blue {
+      background: #c9e0ff; /* Light pastel blue matching the image */
+      transform: rotate(-15deg) translateY(5px) translateX(-5px);
+      z-index: 1;
+    }
+    .layer-white {
+      background: #fcf9e9; /* Off-white warm tone matching the image */
+      transform: rotate(-5deg) translateY(0px) translateX(0px);
+      z-index: 2;
+    }
+
+    /* The vast blue Number */
+    .paper-number {
+      font-size: 56px;
+      font-weight: 400;
+      color: #72a8ff;
+      letter-spacing: -2px;
+    }
+
+    /* The translucent glass pocket on the bottom half */
+    .glass-pocket {
+      position: absolute;
+      bottom: 0; left: 0; width: 100%; height: 52%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 0 0 36px 36px;
+      z-index: 3;
+    }
+
+    /* Right side: Actions */
+    .statement-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* Neumorphic/Glass Pill Buttons */
+    .pill-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,245,245,0.8));
+      box-shadow: 
+        0 4px 16px rgba(0,0,0,0.06),
+        inset 0 2px 4px rgba(255,255,255,0.9);
+      font-family: var(--font-family);
+      font-size: 17px;
+      font-weight: 500;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Component Start -->
+  <div class="apple-statement-wrapper">
+    <div class="statement-header">
+      <p>Sure!</p>
+      <p>Here is your last <span>3</span> months</p>
+      <p>statement.</p>
+    </div>
+    
+    <div class="statement-card-body">
+      <!-- Left: Glass Icon Stack -->
+      <div class="statement-icon-container">
+        <div class="icon-bg-app">
+          <div class="paper-stack layer-blue"></div>
+          <div class="paper-stack layer-white">
+            <span class="paper-number">3</span>
+          </div>
+          <div class="glass-pocket"></div>
+        </div>
+      </div>
+      
+      <!-- Right: Stacked Pill Buttons -->
+      <div class="statement-actions">
+        <button class="pill-btn">View</button>
+        <button class="pill-btn">Download</button>
+      </div>
+    </div>
+  </div>
+  <!-- Component End -->
+
+</body>
+</html>
